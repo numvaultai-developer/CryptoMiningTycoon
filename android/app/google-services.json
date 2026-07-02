@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1029536904401",
+    "project_id": "crypto-mining-tycoon-7ab62",
+    "storage_bucket": "crypto-mining-tycoon-7ab62.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1029536904401:android:0cf9914ea396f99fda01f0",
+        "android_client_info": {
+          "package_name": "com.cryptominingtycoon.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYZYjSV2rZOgQNy0YBqsGPyZeWQXHsg-A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

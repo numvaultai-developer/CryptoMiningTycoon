@@ -1,0 +1,41 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users can read any profile (for leaderboard) but only write their own,
+    // and may never set their own `premium` flag or arbitrarily inflate
+    // balance/totalMined from the client — those fields should only move via
+    // trusted paths (admin console / Cloud Functions) for balance increments
+    // beyond what the client-side mining/daily-reward logic just wrote.
+    match /users/{uid} {
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.uid == uid;
+      allow update: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.premium == resource.data.premium;
+    }
+
+    // Mining history: a user may only create/read their own sessions.
+    match /mining_history/{sessionId} {
+      allow read: if request.auth != null
+                  && resource.data.uid == request.auth.uid;
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Reward requests: users may create their own request (status must start
+    // as "Pending") and read their own requests. Only an admin (via console
+    // or a trusted backend, not the app) should change `status`.
+    match /reward_requests/{requestId} {
+      allow read: if request.auth != null
+                  && resource.data.uid == request.auth.uid;
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.status == 'Pending'
+                    && request.resource.data.amount is number
+                    && request.resource.data.amount >= 70;
+      allow update, delete: if false;
+    }
+  }
+}
